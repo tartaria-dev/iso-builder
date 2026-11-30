@@ -107,7 +107,7 @@ iso_container_userconf() {
 
     ctr_exec 'mkdir -p /var/home && useradd -d /buildhome -U builder && useradd -mUG wheel liveuser && echo "liveuser:tartaria" | chpasswd'
     ctr_exec 'mkdir -p /etc/sudoers.d && echo "liveuser ALL=(ALL) NOPASSWD: ALL" > /etc/sudoers.d/liveuser && echo "builder ALL=(ALL) NOPASSWD: ALL" > /etc/sudoers.d/builder'
-    ctr_exec 'mkdir -p /buildhome && chown builder:builder /buildhome'
+    ctr_exec 'mkdir -p /buildhome && chown builder:builder /buildhome && chown -R liveuser:liveuser /var/home/liveuser'
 
     ctr_exec 'sed -i "/vt = 1/a \\\n[initial_session]\ncommand = \"niri-session\"\nuser = \"liveuser\"" /etc/greetd/config.toml'
     ctr_exec "echo 'polkit.addRule(function(action, subject) { if (subject.user == \"liveuser\") { return polkit.Result.YES; } });' | tee /etc/polkit-1/rules.d/49-liveuser.rules > /dev/null"
