@@ -1,0 +1,9 @@
+[Unit]
+Description=Ensure liveuser home directory has proper permissions
+
+[Service]
+Type=oneshot
+ExecStart=chown -R liveuser:liveuser /var/home/liveuser
+
+[Install]
+WantedBy=sysinit.target
